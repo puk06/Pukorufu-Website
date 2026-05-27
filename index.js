@@ -3,7 +3,7 @@ const path = require("node:path");
 
 const PUKORUFU_TOP_PAGE = fs.readFileSync(path.join(__dirname, "Pages", "Home.html"), "utf-8");
 const PUKORUFU_TOS_PAGE = fs.readFileSync(path.join(__dirname, "Pages", "Tos.html"), "utf-8");
-const PUKORUFU_PAGE_AVATAR = fs.readFileSync(path.join(__dirname, "static", "Avatar4.png"));
+const PUKORUFU_PAGE_AVATAR = fs.readFileSync(path.join(__dirname, "static", "Avatar5.png"));
 const FABICON = fs.readFileSync(path.join(__dirname, "static", "favicon.ico"));
 
 const LogUtils = require("./Utils/LogUtils");
