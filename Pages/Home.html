@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ja">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Home / ぷこるふ</title>
+		<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet"/>
+		<style>
+			:root {
+				--bg-color: #efefef;
+				--text-color: #333;
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			html,
+			body {
+				height: 100vh;
+				font-family: "Poppins", sans-serif;
+				background: var(--bg-color);
+				color: var(--text-color);
+			}
+
+			body {
+				display: flex;
+				overflow: hidden;
+			}
+
+			.left {
+				position: relative;
+				height: calc(100vh - 60px);
+				overflow: hidden;
+				border-radius: 30px;
+				flex-shrink: 0;
+				margin: 30px;
+
+				opacity: 0;
+				transform: translateX(-20px);
+				transition: opacity 0.8s ease, transform 0.8s ease;
+			}
+
+			.left.show {
+				opacity: 1;
+				transform: translateX(0);
+			}
+
+			.left img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				display: block;
+				/* filter: brightness(1.2); */
+			}
+
+			.avatar-text {
+				position: absolute;
+				bottom: 16px;
+				right: 16px;
+				text-align: right;
+				color: white;
+				z-index: 2;
+				text-shadow:
+					-1px -1px 2px rgba(0, 0, 0, 0.5),
+					1px -1px 2px rgba(0, 0, 0, 0.5),
+					-1px 1px 2px rgba(0, 0, 0, 0.5),
+					1px 1px 2px rgba(0, 0, 0, 0.5);
+				padding: 12px 16px;
+				border-radius: 12px;
+				max-width: 90%;
+
+				opacity: 0;
+				transform: translateX(-20px);
+				transition: opacity 0.8s ease, transform 0.8s ease;
+			}
+
+			.avatar-text.show {
+				opacity: 1;
+				transform: translateX(0);
+			}
+
+			.avatar-text h1 {
+				margin: 0;
+				font-size: 48px;
+			}
+
+			.avatar-text p {
+				margin: 4px 0 0;
+				font-size: 16px;
+			}
+
+			.right {
+				flex: 1;
+				overflow: auto;
+				padding-top: 26px;
+				padding-bottom: 10px;
+				flex-direction: column;
+				justify-content: center;
+			}
+
+			.card {
+				background-color: var(--bg-color);
+				border-radius: 20px;
+				box-shadow: -4px -4px 8px #fff, 4px 4px 8px rgb(0 0 0 / 24%);
+				padding: 10px 24px 15px 24px;
+				margin: 4px 20px 20px 16px;
+				font-size: 16px;
+			
+				opacity: 0;
+				transform: translateY(20px);
+				transition: opacity 0.8s ease, transform 0.8s ease;
+			}
+
+			.card.show {
+				opacity: 1;
+				transform: translateY(0);
+			}
+
+			.card h2 {
+				position: relative;
+				padding-bottom: 8px;
+			}
+
+			.card h2::after {
+				content: "";
+				position: absolute;
+				left: 0;
+				bottom: 0;
+				width: 100%;
+				height: 2px;
+				background-color: rgba(56, 56, 56, 0.45);
+			}
+
+			.card h3 {
+				font-size: 15px;
+				font-weight: bolder;
+			}
+
+			.links a {
+				display: inline-block;
+				background: #e3e6ff;
+				padding: 10px 16px;
+				border-radius: 30px;
+				margin: 5px;
+				text-decoration: none;
+				color: #333;
+				font-weight: bold;
+				transition: 0.2s;
+			}
+
+			.links a:hover {
+				background: #cfd2ff;
+			}
+
+			.usage-section {
+				background: #f4f6ff;
+				border-left: 6px solid #aacdf5;
+				padding: 16px;
+				margin-top: 16px;
+				border-radius: 12px;
+				font-size: 15px;
+			}
+
+			.usage-section h3 {
+				margin-top: 0;
+				font-size: 18px;
+				color: #4a4a4a;
+				font-weight: bold;
+			}
+
+			.usage-section ul {
+				padding-left: 20px;
+				margin: 8px 0 0 0;
+			}
+
+			.usage-section li {
+				margin-bottom: 8px;
+				line-height: 1.6;
+			}
+
+			.usage-section code {
+				display: inline-block;
+				background: #eaeaea;
+				padding: 4px 8px;
+				border-radius: 6px;
+				font-family: "Courier New", monospace;
+				font-size: 14px;
+				margin-top: 4px;
+			}
+
+			.endpoint-box {
+				background: #eef1ff;
+				border-left: 6px solid #7289da;
+				padding: 12px 16px;
+				margin: 12px 0 20px;
+				border-radius: 10px;
+				font-size: 16px;
+				word-break: break-all;
+				box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+			}
+
+			.endpoint-box h3 {
+				font-weight: bold;
+				font-size: 14px;
+				margin: 3px 0px 5px 0px;
+				color: #464646;
+			}
+
+			.endpoint-box code {
+				font-family: "JetBrains Mono", monospace;
+				font-weight: bold;
+				color: #2c3e50;
+				font-size: 16px;
+				text-decoration: underline;
+			}
+
+			.code-space {
+				overflow-x: auto;
+			}
+
+			.code-space code {
+				font-family: "JetBrains Mono", monospace;
+				font-weight: bold;
+				color: #2c3e50;
+				font-size: 16px;
+				white-space: pre;
+				display: inline-block;
+				width: fit-content;
+				max-width: 100%;
+			}
+
+			.md-warning,
+			.md-info {
+				border-radius: 6px;
+				padding: 12px 16px;
+				margin: 16px 0;
+				font-size: 14px;
+				line-height: 1.6;
+				border-left: 6px solid;
+				background-color: #f9f9f9;
+				box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+			}
+
+			.md-warning {
+				border-color: #f1c40f;
+				background-color: #fff8dc;
+				color: #8a6d3b;
+				font-weight: bold;
+			}
+
+			.md-info {
+				border-color: #3498db;
+				background-color: #eaf6ff;
+				color: #31708f;
+				font-weight: bold;
+			}
+
+			a {
+				color: #66c0ff;
+				text-decoration: underline;
+				font-weight: bold;
+			}
+
+			a:hover {
+				color: #3399ff;
+			}
+
+			@media (max-width: 1000px) {
+				body {
+					flex-direction: column;
+					gap: 20px;
+					overflow: auto;
+					font-size: 14px;
+				}
+
+				.left {
+					width: calc(100% - 20px - var(--scrollbar-width));
+					height: 40%;
+					border-radius: 30px;
+					margin: 20px 20px -20px 20px;
+				}
+
+				.left img {
+					width: 100%;
+					height: 100%;
+					object-fit: cover;
+					object-position: center 40%;
+				}
+
+				.avatar-text {
+					text-align: right;
+					padding: 12px;
+				}
+
+				.avatar-text h1 {
+					font-size: 30px;
+				}
+
+				.avatar-text p {
+					font-size: 13px;
+				}
+
+				.right {
+					width: calc(100% - 20px - var(--scrollbar-width));
+					overflow: visible;
+					display: block;
+				}
+			}
+		</style>
+
+		<script>
+			document.addEventListener("DOMContentLoaded", () => {
+				setTimeout(() => {
+					document.querySelector('.left')?.classList.add('show');
+
+					setTimeout(() => {
+						document.querySelector('.avatar-text')?.classList.add('show');
+						animateCards();
+					}, 750);
+				}, 750);
+			});
+
+			function animateCards() {
+				const cards = document.querySelectorAll('.card');
+				cards.forEach((card, index) => {
+					setTimeout(() => {
+						card.classList.add('show');
+					}, 1200 + index * 200);
+				});
+			}
+		</script>
+	</head>
+	<body>
+		<div class="left">
+			<img src="https://pukonya.com/static/AvatarImage" alt="Avatar" />
+			<div class="avatar-text">
+				<h1>ぷこるふ</h1>
+				<p>Programmer / VR World Creator / VRChat User</p>
+			</div>
+		</div>
+
+		<div class="right">
+			<div class="card">
+				<h2>自己紹介</h2>
+				<ul>
+					<li>名前：ぷこるふ</li>
+					<li>誕生日：11月15日</li>
+					<li>趣味：プログラミング</li>
+					<li>特技：プログラミング</li>
+				</ul>
+				<h3>全部を適当にやってる、そこらへんにいるただの学生です！</h3>
+			</div>
+
+			<div class="card">
+				<h2>活動</h2>
+				<ul>
+					<li><a href="https://pukorufu.booth.pm/items/6372968">VRC Avatar Explorer</a> / <a href="https://pukorufu.booth.pm/items/6519471">VRC Color Changer</a>の作者</li>
+					<li><a href="https://pukorufu.booth.pm/items/6509843">防音室ギミック / Attenuation Tool</a>の作者</li>
+					<li><a href="https://pukorufu.booth.pm/items/7315019">Color Changer For Unity</a>、<a href="https://pukorufu.booth.pm/items/8026112">TexStackEditor</a>などのUnity エディター拡張開発者</li>
+					<li><a href="https://booth.pm/ja/items/6641548">KonoAsset</a>開発チーム</li>
+					<li>シフォン・ショコラちゃん喫茶「<a href="https://vrchat.com/home/group/grp_a9a1a63b-3052-402c-aea6-60ecde60adbe">L'étoile Chocolat</a>」主催</li>
+					<li>ワールド・ワールドギミック制作者</li>
+					<li>サーバー開発 / 運営（VPM、Discord Bot、画像クラウドサーバー）</li>
+					<li>ソフトウェア & ツール開発者 (UI, Server, Unity Editorなど)</li>
+				</ul>
+			</div>
+			
+			<div class="card">
+				<h2>VRChat</h2>
+				<ul>
+					<li>ユーザー名：ぷこるふ</li>
+					<li>主催イベント：「L'étoile Chocolat」</li>
+					<li>居る場所：フレオン・プラベとか</li>
+					<li>よく使うアバター：ショコラ・プラム・キプフェル・シフォンなど</li>
+					<li>まめふれんず、こまどアバターをよく使います！マヌカちゃんとか真冬ちゃん、ネメシスちゃんとかもいます！</li>
+					<li>ユーザーページリンクは<a href="https://vrchat.com/home/user/usr_7fee91c5-8081-48b0-93d8-77e18bce8144">こちら</a>から</li>
+				</ul>
+
+				※ フレンドリクエストは仲良くなってからでお願いします！
+			</div>
+
+			<div class="card">
+				<h2>Booth</h2>
+				<h3>
+					Boothでは、主にVRChatに関するツール、ワールドギミックなどを出しています。
+					<ul>
+						<li><a href="https://pukorufu.booth.pm/items/6519471">VRC Color Changer</a> - テクスチャの色を簡単に正確に変えることが出来る多機能ツール</li>
+						<li><a href="https://pukorufu.booth.pm/items/6372968">VRC Avatar Explorer</a> - Boothのアセットファイルをエクスプローラー形式で整理してくれる便利ツール</li>
+						<li><a href="https://pukorufu.booth.pm/items/7315019">Color Changer For Unity</a> - VRC Color Changerを非破壊 + リアルタイムプレビュー付きで書き直した拡張エディター</li>
+						<li><a href="https://pukorufu.booth.pm/items/8026112">TexStackEditor</a> - Color Changer For Unityをベースに、レイヤー合成機能を追加したテクスチャ色改変ツール</li>
+						<li><a href="https://pukorufu.booth.pm/items/6509843">防音室ギミック / Attenuation Tool</a> - VRChat ワールド内で使うことが出来る、アバター音源やAudio Sourceなどに対応した多機能な防音室ギミック</li>
+						<li><a href="https://pukorufu.booth.pm/items/7452718">VCチャンネルギミック / Audio Channel Manager</a> - VRChat ワールド内で使うことが出来る、話し声をチャンネルで切り替えることの出来るギミック</li>
+					</ul>
+				</h3>
+				これは代表的なソフトやツールで、これ以外にもたくさんあります！ぜひ見てみてください！
+			</div>
+
+			<div class="card">
+				<h2>プログラミング</h2>
+				<h3>
+					様々なソフトやゲーム用のソフトウェア、ツールを作成しています。<br>詳細はリンク内のGithubを見てみてください!
+				</h3>
+				<ul>
+					<li>言語：C#、U#、JavaScript</li>
+				</ul>
+			</div>
+
+			<div class="card">
+				<h2>リンク</h2>
+				<div class="links">
+					<a href="https://link.pukonya.com/twitter">Twitter / X</a>
+					<a href="https://link.pukonya.com/booth">Booth</a>
+					<a href="https://link.pukonya.com/vrchat">VRChat</a>
+					<a href="https://link.pukonya.com/github">GitHub</a>
+					<a href="https://link.pukonya.com/nirila">にりらみすきー部</a>
+					<a href="https://blog.pukonya.com/">ぷこるふのブログ</a>
+				</div>
+			</div>
+
+			<div class="card">
+				<h2>現在公開中のウェブサービスやVPMなど</h2>
+
+				<div class="md-info">
+					サービスをご利用いただく前に、<a href="https://pukonya.com/tos">利用規約</a>をご一読ください。
+					<br/>
+					快適にご利用いただくため、皆さまのご協力をお願いいたします。
+				</div>
+
+				<div class="card">
+					<h2>画像縮小API</h2>
+
+					<h3>渡された写真の直リンク先の画像を、VRChat内のImageDownloader(例: <a href="https://booth.pm/ja/items/4573315">ImagePad</a>)が直接表示できるようにするために2048 * 2048以内に縮小するAPIです。</h3>
+					
+					<div class="endpoint-box">
+						<h3>エンドポイント</h3>
+						<code>https://vrc.pukosrv.net/resize?url=</code>
+					</div>
+
+					<div class="usage-section">
+						<h3>使い方</h3>
+						<ul>
+							<li>上記のURLに画像リンクをそのまま後に追加することで、2048 * 2048以内に縮小された画像が返されます。</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="card">
+					<h2>VPMリポジトリ</h2>
+
+					<h3>
+						私の作った拡張エディターを配布するためのVPMリポジトリです。
+						<br/>
+						下のリストが現在公開しているギミック・拡張エディタの一覧となっています。
+						<ul>
+							<li><a href="https://github.com/puk06/SmileyClip">SmileyClip</a> - シーン上でサクッとアニメーションを作成する拡張エディタ</li>
+							<li><a href="https://github.com/puk06/MaterialCloner">MaterialCloner</a> - マテリアルが全てコピーされた新規のオブジェクトを作成する拡張エディタ</li>
+							<li><a href="https://github.com/puk06/Color-Changer-For-Unity">Color Changer For Unity</a> - VRC Color Changerの主要な機能、計算式をUnityに移行した非破壊の色改変ツール</li>
+							<li><a href="https://github.com/puk06/CanvasAnimationSystem">Canvas Animation System</a> - UnityのCanvasをUdonSharpで簡単にアニメーションできるようにするツール</li>
+							<li><a href="https://github.com/puk06/Texture-Replacer">Puko's Texture Replacer</a> - 非破壊でアバター内のテクスチャを一括で置き換えることのできる拡張エディタ</li>
+							<li><a href="https://github.com/puk06/TexStackEditor">TexStackEditor</a> - Color Changer For Unityをベースに、レイヤー合成機能を追加したテクスチャ色改変ツール</li>
+							<li><a href="https://github.com/puk06/MaterialShadowSync">MaterialShadowSync</a> - マテリアルの影設定を非破壊で同期するツール</li>
+						</ul>
+					</h3>
+
+					<div class="usage-section">
+						<h3>使い方</h3>
+						<ul>
+							<li><a href="https://vpm.pukosrv.net/addRepo">このリンク</a>を踏むことで、ALCOM、VCCの追加画面が自動で表示されます。</li>
+							<li>直接VCC、ALCOMでvpm.jsonを追加したい場合は下のリンクを追加してください</li>
+
+							<div class="code-space">
+								<code>https://vpm.pukosrv.net/index.json</code>
+							</div>
+						</ul>
+					</div>
+				</div>
+
+				<div class="card">
+					<h2>画像アップローダー</h2>
+
+					<h3>私の<a href="https://github.com/puk06/PicDrop/releases/latest">PicDrop</a>というソフトで簡単に写真をアップロードし、取得できるサービスです。</h3>
+
+					<div class="endpoint-box">
+						<h3>エンドポイント / アップロード</h3>
+						<code>https://vrc.pukosrv.net/upload</code>
+						<div class="md-warning">
+							現在、写真のアップロードは限定された人のみ可能です。
+							<br/>
+							もし使いたい場合、TwitterのFFであって、VRChat内でフレンドで仲良い子であれば気軽に連絡してください。
+						</div>
+					</div>
+
+					<div class="endpoint-box">
+						<h3>エンドポイント / ダウンロード</h3>
+						<code>https://vrc.pukosrv.net/get?id=</code>
+					</div>
+
+					<div class="usage-section">
+						<h3>使い方</h3>
+						<ul>
+							<li>上記のURLの最後にアップロードされた画像IDを入力することで画像を取得できます。</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>
