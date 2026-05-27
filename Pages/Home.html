@@ -8,7 +8,88 @@
 		<style>
 			:root {
 				--bg-color: #efefef;
+				--bg-accent-1: rgba(102, 192, 255, 0.16);
+				--bg-accent-2: rgba(255, 173, 96, 0.14);
+				--surface-color: rgba(255, 255, 255, 0.72);
+				--surface-strong: rgba(255, 255, 255, 0.9);
 				--text-color: #333;
+				--muted-text-color: #4a4a4a;
+				--border-color: transparent;
+				--shadow-color: rgba(0, 0, 0, 0.16);
+				--card-shadow: -4px -4px 8px #fff, 4px 4px 8px rgb(0 0 0 / 24%);
+				--link-bg: #e3e6ff;
+				--link-bg-hover: #cfd2ff;
+				--section-bg: #f4f6ff;
+				--section-border: #aacdf5;
+				--code-bg: #eaeaea;
+				--code-text: #2c3e50;
+				--warning-bg: #fff8dc;
+				--warning-color: #8a6d3b;
+				--warning-border: #f1c40f;
+				--info-bg: #eaf6ff;
+				--info-color: #31708f;
+				--info-border: #3498db;
+				--toggle-bg: rgba(255, 255, 255, 0.75);
+				--toggle-text: #333;
+				--toggle-border: rgba(56, 56, 56, 0.12);
+			}
+
+			:root[data-theme="dark"] {
+				--bg-color: #0f1117;
+				--bg-accent-1: rgba(102, 192, 255, 0.18);
+				--bg-accent-2: rgba(255, 173, 96, 0.12);
+				--surface-color: rgba(20, 24, 33, 0.78);
+				--surface-strong: rgba(28, 32, 43, 0.95);
+				--text-color: #edf1f7;
+				--muted-text-color: #c9d2e3;
+				--border-color: rgba(255, 255, 255, 0.12);
+				--shadow-color: rgba(0, 0, 0, 0.5);
+				--card-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
+				--link-bg: rgba(102, 192, 255, 0.12);
+				--link-bg-hover: rgba(102, 192, 255, 0.2);
+				--section-bg: rgba(20, 24, 33, 0.86);
+				--section-border: #66c0ff;
+				--code-bg: rgba(255, 255, 255, 0.06);
+				--code-text: #dfeaff;
+				--warning-bg: rgba(241, 196, 15, 0.12);
+				--warning-color: #f7d778;
+				--warning-border: #f1c40f;
+				--info-bg: rgba(52, 152, 219, 0.12);
+				--info-color: #9fd4ff;
+				--info-border: #3498db;
+				--toggle-bg: rgba(20, 24, 33, 0.72);
+				--toggle-text: #edf1f7;
+				--toggle-border: rgba(255, 255, 255, 0.14);
+			}
+
+			@media (prefers-color-scheme: dark) {
+				:root:not([data-theme]) {
+					--bg-color: #0f1117;
+					--bg-accent-1: rgba(102, 192, 255, 0.18);
+					--bg-accent-2: rgba(255, 173, 96, 0.12);
+					--surface-color: rgba(20, 24, 33, 0.78);
+					--surface-strong: rgba(28, 32, 43, 0.95);
+					--text-color: #edf1f7;
+					--muted-text-color: #c9d2e3;
+					--border-color: rgba(255, 255, 255, 0.12);
+					--shadow-color: rgba(0, 0, 0, 0.5);
+					--card-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
+					--link-bg: rgba(102, 192, 255, 0.12);
+					--link-bg-hover: rgba(102, 192, 255, 0.2);
+					--section-bg: rgba(20, 24, 33, 0.86);
+					--section-border: #66c0ff;
+					--code-bg: rgba(255, 255, 255, 0.06);
+					--code-text: #dfeaff;
+					--warning-bg: rgba(241, 196, 15, 0.12);
+					--warning-color: #f7d778;
+					--warning-border: #f1c40f;
+					--info-bg: rgba(52, 152, 219, 0.12);
+					--info-color: #9fd4ff;
+					--info-border: #3498db;
+					--toggle-bg: rgba(20, 24, 33, 0.72);
+					--toggle-text: #edf1f7;
+					--toggle-border: rgba(255, 255, 255, 0.14);
+				}
 			}
 
 			* {
@@ -26,6 +107,8 @@
 			body {
 				display: flex;
 				overflow: hidden;
+				position: relative;
+				margin: 0;
 			}
 
 			.left {
@@ -35,6 +118,7 @@
 				border-radius: 30px;
 				flex-shrink: 0;
 				margin: 30px;
+				z-index: 1;
 
 				opacity: 0;
 				transform: translateX(-20px);
@@ -97,15 +181,19 @@
 				padding-bottom: 10px;
 				flex-direction: column;
 				justify-content: center;
+				position: relative;
+				z-index: 1;
 			}
 
 			.card {
-				background-color: var(--bg-color);
+				background-color: var(--surface-color);
+				backdrop-filter: blur(14px);
 				border-radius: 20px;
-				box-shadow: -4px -4px 8px #fff, 4px 4px 8px rgb(0 0 0 / 24%);
+				box-shadow: var(--card-shadow);
 				padding: 10px 24px 15px 24px;
 				margin: 4px 20px 20px 16px;
 				font-size: 16px;
+				border: 1px solid var(--border-color);
 			
 				opacity: 0;
 				transform: translateY(20px);
@@ -129,7 +217,7 @@
 				bottom: 0;
 				width: 100%;
 				height: 2px;
-				background-color: rgba(56, 56, 56, 0.45);
+				background-color: var(--border-color);
 			}
 
 			.card h3 {
@@ -139,33 +227,35 @@
 
 			.links a {
 				display: inline-block;
-				background: #e3e6ff;
+				background: var(--link-bg);
 				padding: 10px 16px;
 				border-radius: 30px;
 				margin: 5px;
 				text-decoration: none;
-				color: #333;
+				color: var(--text-color);
 				font-weight: bold;
 				transition: 0.2s;
+				border: 1px solid var(--border-color);
 			}
 
 			.links a:hover {
-				background: #cfd2ff;
+				background: var(--link-bg-hover);
 			}
 
 			.usage-section {
-				background: #f4f6ff;
-				border-left: 6px solid #aacdf5;
+				background: var(--section-bg);
+				border-left: 6px solid var(--section-border);
 				padding: 16px;
 				margin-top: 16px;
 				border-radius: 12px;
 				font-size: 15px;
+				border: 1px solid var(--border-color);
 			}
 
 			.usage-section h3 {
 				margin-top: 0;
 				font-size: 18px;
-				color: #4a4a4a;
+				color: var(--muted-text-color);
 				font-weight: bold;
 			}
 
@@ -181,7 +271,7 @@
 
 			.usage-section code {
 				display: inline-block;
-				background: #eaeaea;
+				background: var(--code-bg);
 				padding: 4px 8px;
 				border-radius: 6px;
 				font-family: "Courier New", monospace;
@@ -190,27 +280,28 @@
 			}
 
 			.endpoint-box {
-				background: #eef1ff;
+				background: var(--surface-strong);
 				border-left: 6px solid #7289da;
 				padding: 12px 16px;
 				margin: 12px 0 20px;
 				border-radius: 10px;
 				font-size: 16px;
 				word-break: break-all;
-				box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+				box-shadow: 0 2px 6px var(--shadow-color);
+				border: 1px solid var(--border-color);
 			}
 
 			.endpoint-box h3 {
 				font-weight: bold;
 				font-size: 14px;
 				margin: 3px 0px 5px 0px;
-				color: #464646;
+				color: var(--muted-text-color);
 			}
 
 			.endpoint-box code {
 				font-family: "JetBrains Mono", monospace;
 				font-weight: bold;
-				color: #2c3e50;
+				color: var(--code-text);
 				font-size: 16px;
 				text-decoration: underline;
 			}
@@ -222,7 +313,7 @@
 			.code-space code {
 				font-family: "JetBrains Mono", monospace;
 				font-weight: bold;
-				color: #2c3e50;
+				color: var(--code-text);
 				font-size: 16px;
 				white-space: pre;
 				display: inline-block;
@@ -243,16 +334,16 @@
 			}
 
 			.md-warning {
-				border-color: #f1c40f;
-				background-color: #fff8dc;
-				color: #8a6d3b;
+				border-color: var(--warning-border);
+				background-color: var(--warning-bg);
+				color: var(--warning-color);
 				font-weight: bold;
 			}
 
 			.md-info {
-				border-color: #3498db;
-				background-color: #eaf6ff;
-				color: #31708f;
+				border-color: var(--info-border);
+				background-color: var(--info-bg);
+				color: var(--info-color);
 				font-weight: bold;
 			}
 
@@ -307,10 +398,80 @@
 					display: block;
 				}
 			}
+
+			.theme-toggle {
+				position: fixed;
+				top: 16px;
+				right: 16px;
+				z-index: 3;
+				border: 1px solid var(--toggle-border);
+				background: var(--toggle-bg);
+				color: var(--toggle-text);
+				backdrop-filter: blur(12px);
+				border-radius: 999px;
+				padding: 10px 16px;
+				font-family: inherit;
+				font-weight: 700;
+				cursor: pointer;
+				box-shadow: 0 10px 24px var(--shadow-color);
+				transition: transform 0.2s ease, background 0.2s ease;
+			}
+
+			.theme-toggle:hover {
+				transform: translateY(-1px);
+			}
+
+			.theme-toggle:focus-visible {
+				outline: 2px solid #66c0ff;
+				outline-offset: 2px;
+			}
 		</style>
 
 		<script>
+			const THEME_STORAGE_KEY = "pukorufu-theme";
+
+			function getSystemTheme() {
+				return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+			}
+
+			function getCurrentTheme() {
+				return document.documentElement.dataset.theme || getSystemTheme();
+			}
+
+			function updateThemeToggle() {
+				const button = document.querySelector(".theme-toggle");
+				if (!button) return;
+
+				const activeTheme = getCurrentTheme();
+				const nextTheme = activeTheme === "dark" ? "light" : "dark";
+				button.textContent = activeTheme === "dark" ? "ライトモード" : "ダークモード";
+				button.setAttribute("aria-label", `現在のテーマは${activeTheme}です。${nextTheme}に切り替えます`);
+			}
+
+			function applyTheme(theme) {
+				if (theme === "system") {
+					delete document.documentElement.dataset.theme;
+					localStorage.removeItem(THEME_STORAGE_KEY);
+				} else {
+					document.documentElement.dataset.theme = theme;
+					localStorage.setItem(THEME_STORAGE_KEY, theme);
+				}
+				updateThemeToggle();
+			}
+
+			(function initializeTheme() {
+				const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+				if (savedTheme === "light" || savedTheme === "dark") {
+					document.documentElement.dataset.theme = savedTheme;
+				}
+			})();
+
 			document.addEventListener("DOMContentLoaded", () => {
+				document.querySelector(".theme-toggle")?.addEventListener("click", () => {
+					applyTheme(getCurrentTheme() === "dark" ? "light" : "dark");
+				});
+				updateThemeToggle();
+
 				setTimeout(() => {
 					document.querySelector('.left')?.classList.add('show');
 
@@ -332,6 +493,8 @@
 		</script>
 	</head>
 	<body>
+		<button class="theme-toggle" type="button"></button>
+
 		<div class="left">
 			<img src="https://pukonya.com/static/AvatarImage" alt="Avatar" />
 			<div class="avatar-text">
