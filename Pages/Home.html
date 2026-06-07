@@ -428,6 +428,52 @@
 				outline: 2px solid #66c0ff;
 				outline-offset: 2px;
 			}
+
+			#projects-container {
+				display: flex;
+				flex-direction: column;
+				gap: 1.5rem;
+			}
+
+			.project-card {
+			}
+
+			.project-card .project-meta {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem;
+				margin: 0.75rem 0;
+			}
+
+			.project-card .tech-badge {
+				display: inline-block;
+				padding: 0.2rem 0.6rem;
+				border: 1px solid currentColor;
+				border-radius: 4px;
+				font-size: 0.8rem;
+				opacity: 0.75;
+			}
+
+			.project-card .project-links {
+				display: flex;
+				gap: 1rem;
+				margin-top: 1rem;
+				flex-wrap: wrap;
+			}
+
+			.project-card .project-stat {
+				margin-top: 0.5rem;
+				font-size: 0.9rem;
+				opacity: 0.8;
+			}
+
+			.project-card .reason-box {
+				margin-top: 0.75rem;
+				padding: 0.75rem 1rem;
+				border-left: 3px solid currentColor;
+				opacity: 0.85;
+				font-size: 0.95rem;
+			}
 		</style>
 
 		<script>
@@ -672,6 +718,120 @@
 					</div>
 				</div>
 			</div>
+			
+			<div class="card project-card">
+				<section id="portfolio">
+					<h2>制作物 / ポートフォリオ</h2>
+					<div id="projects-container">
+						<p>読み込み中...</p>
+					</div>
+				</section>
+			</div>
+
+			<script>
+				(async function () {
+					const container = document.getElementById("projects-container");
+
+					try {
+						const projects = [
+							{
+								"title": "VRC Avatar Explorer",
+								"description": "Boothのアセットファイルをエクスプローラー形式で整理できるツール。アバター改変をするVRChatユーザーが、大量のアセットを管理しやすくするために開発。",
+								"reason": "自分自身がアバター改変時にファイル管理で困っていたのがきっかけ。同じ悩みを持つユーザーが多いと感じ、公開に至った。",
+								"tech": ["C#", "Avalonia UI"],
+								"booth": "https://pukorufu.booth.pm/items/6372968",
+								"github": "https://github.com/puk06/VRC-Avatar-Explorer",
+								"stats": {
+									"label": "Booth スキ",
+									"value": "4,301"
+								}
+							},
+							{
+								"title": "VRC Color Changer",
+								"description": "テクスチャの色を簡単・正確に変えることができる多機能ツール。部分的な色変更や、専用の色の計算式など柔軟な編集が可能。",
+								"reason": "VRChatアバターのテクスチャの色改変作業を効率化したくて開発。Photoshopのライセンスが切れたために作ろうと思った。複数の計算モードを実装し、幅広いニーズに対応。",
+								"tech": ["C#", "WinForms"],
+								"booth": "https://pukorufu.booth.pm/items/6519471",
+								"github": "https://github.com/puk06/Color-Changer",
+								"stats": {
+									"label": "Booth スキ",
+									"value": "9,692"
+								}
+							},
+							{
+								"title": "Color Changer For Unity",
+								"description": "VRC Color Changerの主要機能をUnityに移行した非破壊・リアルタイムプレビュー付きの色改変エディター拡張。",
+								"reason": "VRC Color Changerは出力の手間などもあり調整が少し面倒だったため、Unityで直接・非破壊で色改変できる環境を作りたかった。リアルタイムプレビューで作業効率が大幅に向上。",
+								"tech": ["C#", "Unity Editor"],
+								"booth": "https://pukorufu.booth.pm/items/7315019",
+								"github": "https://github.com/puk06/Color-Changer-For-Unity",
+								"stats": {
+									"label": "Booth スキ",
+									"value": "5,294"
+								}
+							},
+							{
+								"title": "TexStackEditor",
+								"description": "Color Changer For Unityをベースに、レイヤー合成機能を追加した非破壊のテクスチャ色改変ツール。",
+								"reason": "Color Changer For Unityでは1枚のテクスチャの色改変しかできなかったため、複数のテクスチャを同時に色改変しながら1枚に合成できる環境を作りたかった。",
+								"tech": ["C#", "Unity Editor"],
+								"booth": "https://pukorufu.booth.pm/items/8026112",
+								"github": "https://github.com/puk06/TexStackEditor",
+								"stats": {
+									"label": "Booth スキ",
+									"value": "616"
+								}
+							},
+							{
+								"title": "防音室ギミック / Attenuation Tool",
+								"description": "VRChatワールド内で使えるアバター音源・Audio Source対応の多機能防音室ギミック。おまけ機能がめちゃくちゃ多いので、拡声などにも使える。",
+								"reason": "ワールド内で音に関する不満がたくさんあったため開発。自分のワールドでも実際に使用しているし、他にもたくさんのワールドで使用されている。",
+								"tech": ["U#", "Unity"],
+								"booth": "https://pukorufu.booth.pm/items/6509843",
+								"github": null,
+								"stats": {
+									"label": "Booth スキ",
+									"value": "3,150"
+								}
+							}
+						];
+
+						container.innerHTML = projects.map(p => `
+							<div class="card project-card">
+							<h2>${escapeHtml(p.title)}</h2>
+							<h3>${escapeHtml(p.description)}</h3>
+
+							<div class="reason-box">
+								<strong>制作経緯：</strong>${escapeHtml(p.reason)}
+							</div>
+
+							<div class="project-meta">
+								${p.tech.map(t => `<span class="tech-badge">${escapeHtml(t)}</span>`).join("")}
+							</div>
+
+							${p.stats ? `<p class="project-stat">${escapeHtml(p.stats.label)}：${escapeHtml(p.stats.value)}</p>` : ""}
+
+							<div class="project-links">
+								${p.github ? `<a href="${escapeHtml(p.github)}" target="_blank" rel="noopener">GitHub</a>` : ""}
+								${p.booth ? `<a href="${escapeHtml(p.booth)}" target="_blank" rel="noopener">Booth</a>` : ""}
+							</div>
+							</div>
+						`).join("");
+					} catch (e) {
+						container.innerHTML = "<p>プロジェクトの読み込みに失敗しました。</p>";
+						console.error(e);
+					}
+
+					function escapeHtml(str) {
+					return String(str)
+						.replace(/&/g, "&amp;")
+						.replace(/</g, "&lt;")
+						.replace(/>/g, "&gt;")
+						.replace(/"/g, "&quot;")
+						.replace(/'/g, "&#39;");
+					}
+				})();
+			</script>
 		</div>
 	</body>
 </html>
