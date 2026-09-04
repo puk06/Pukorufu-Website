@@ -3,12 +3,15 @@ const path = require("node:path");
 
 const PUKORUFU_TOP_PAGE = fs.readFileSync(path.join(__dirname, "Pages", "Home.html"), "utf-8");
 const PUKORUFU_TOS_PAGE = fs.readFileSync(path.join(__dirname, "Pages", "Tos.html"), "utf-8");
-const PUKORUFU_PAGE_AVATAR = fs.readFileSync(path.join(__dirname, "static", "Avatar8.png"));
+const PUKORUFU_PAGE_AVATAR = fs.readFileSync(path.join(__dirname, "static", "Avatar9.png"));
 const FABICON = fs.readFileSync(path.join(__dirname, "static", "favicon.ico"));
 
 const LogUtils = require("./Utils/LogUtils");
 
 require("node:http").createServer(async (req, res) => {
+    const ip = req.headers["x-forwarded-for"] || req.socket.remoteAddress || "unknown";
+    const Logger = new LogUtils(ip);
+
     try {
         res.setHeader('Access-Control-Allow-Origin', '*');
         res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
@@ -19,9 +22,6 @@ require("node:http").createServer(async (req, res) => {
             res.end();
             return;
         }
-    
-        const ip = req.headers["x-forwarded-for"] || req.socket.remoteAddress || "unknown";
-        const Logger = new LogUtils(ip);
 
         const urlParts = req.url.split("?");
         const endpoint = urlParts[0];
@@ -66,7 +66,7 @@ require("node:http").createServer(async (req, res) => {
             }
         }
     } catch (err) {
-        logger.log(`Error handling request: ${err.message}`);
+        Logger.log(`Error handling request: ${err.message}`);
 
         res.writeHead(500, { "Content-Type": "application/json" });
         res.end(JSON.stringify({ error: "Internal server error" }));
