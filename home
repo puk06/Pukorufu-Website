@@ -644,7 +644,11 @@
 					<h2>画像縮小API</h2>
 
 					<h3>渡された写真の直リンク先の画像を、VRChat内のImageDownloader(例: <a href="https://booth.pm/ja/items/4573315">ImagePad</a>)が直接表示できるようにするために2048 * 2048以内に縮小するAPIです。</h3>
-					
+
+					<div class="md-warning">
+						最新のVRChatのバージョンでは、元画像が2048 * 2048より大きくても自動でリサイズがかかるようになったため、おそらく現在は使う必要はありません。
+					</div>
+
 					<div class="endpoint-box">
 						<h3>エンドポイント</h3>
 						<code>https://vrc.pukosrv.net/resize?url=</code>
