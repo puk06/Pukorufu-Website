@@ -138,7 +138,6 @@
 				height: 100%;
 				object-fit: cover;
 				display: block;
-				/* filter: brightness(1.2); */
 			}
 
 			.avatar-text {
@@ -437,9 +436,6 @@
 				gap: 1.5rem;
 			}
 
-			.project-card {
-			}
-
 			.project-card .project-meta {
 				display: flex;
 				flex-wrap: wrap;
@@ -538,7 +534,7 @@
 				cards.forEach((card, index) => {
 					setTimeout(() => {
 						card.classList.add('show');
-					}, 1500 + index * 200);
+					}, 1500 + index * 75);
 				});
 			}
 		</script>
@@ -560,7 +556,7 @@
 				<ul>
 					<li>名前：ぷこるふ</li>
 					<li>誕生日：11月15日</li>
-					<li>趣味：プログラミング・ダンス（初心者です！）</li>
+					<li>趣味：プログラミング・Blender・ダンス（初心者です！）</li>
 					<li>特技：プログラミング</li>
 				</ul>
 				<h3>全部を適当にやってる、そこらへんにいるただの学生です！</h3>
@@ -746,7 +742,7 @@
 								"github": "https://github.com/puk06/VRC-Avatar-Explorer",
 								"stats": {
 									"label": "Booth スキ",
-									"value": "4,433"
+									"value": "4,475"
 								}
 							},
 							{
@@ -758,7 +754,7 @@
 								"github": "https://github.com/puk06/Color-Changer",
 								"stats": {
 									"label": "Booth スキ",
-									"value": "10,108"
+									"value": "10,203"
 								}
 							},
 							{
@@ -770,7 +766,7 @@
 								"github": "https://github.com/puk06/Color-Changer-For-Unity",
 								"stats": {
 									"label": "Booth スキ",
-									"value": "5,616"
+									"value": "5,673"
 								}
 							},
 							{
@@ -782,7 +778,7 @@
 								"github": "https://github.com/puk06/TexStackEditor",
 								"stats": {
 									"label": "Booth スキ",
-									"value": "703"
+									"value": "717"
 								}
 							},
 							{
@@ -794,7 +790,7 @@
 								"github": null,
 								"stats": {
 									"label": "Booth スキ",
-									"value": "3,691"
+									"value": "3,853"
 								}
 							}
 						];
