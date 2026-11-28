@@ -747,7 +747,7 @@
 								"github": "https://github.com/puk06/VRC-Avatar-Explorer",
 								"stats": {
 									"label": "Booth スキ",
-									"value": "4,475"
+									"value": "4,529"
 								}
 							},
 							{
@@ -759,7 +759,7 @@
 								"github": "https://github.com/puk06/Color-Changer",
 								"stats": {
 									"label": "Booth スキ",
-									"value": "10,203"
+									"value": "10,343"
 								}
 							},
 							{
@@ -771,7 +771,7 @@
 								"github": "https://github.com/puk06/Color-Changer-For-Unity",
 								"stats": {
 									"label": "Booth スキ",
-									"value": "5,673"
+									"value": "5,789"
 								}
 							},
 							{
@@ -783,7 +783,7 @@
 								"github": "https://github.com/puk06/TexStackEditor",
 								"stats": {
 									"label": "Booth スキ",
-									"value": "717"
+									"value": "745"
 								}
 							},
 							{
@@ -795,7 +795,7 @@
 								"github": null,
 								"stats": {
 									"label": "Booth スキ",
-									"value": "3,853"
+									"value": "4,075"
 								}
 							}
 						];
