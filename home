@@ -543,7 +543,7 @@
 		<button class="theme-toggle" type="button"></button>
 
 		<div class="left">
-			<img src="static/AvatarImage.png" alt="Avatar" />
+			<img src="static/Avatar10.png" alt="Avatar" />
 			<div class="avatar-text">
 				<h1>ぷこるふ</h1>
 				<p>VRChat Player / Software Developer / Creator</p>
